@@ -12,6 +12,7 @@ import { useCategoryImages } from '@/lib/useCategoryImages';
 import { useHamperImages } from '@/lib/useHamperImages';
 import { useStoryImages } from '@/lib/useStoryImages';
 import { useArtistAbout } from '@/lib/useArtistAbout';
+import { useFooterContacts } from '@/lib/useFooterContacts';
 import { isFirebaseConfigured } from '@/lib/firebase';
 import { type AdminTab } from '@/components/admin/types';
 import { DashboardHeader } from '@/components/admin/DashboardHeader';
@@ -25,6 +26,7 @@ import { CategorizeTab } from '@/components/admin/CategorizeTab';
 import { CategoryImagesTab } from '@/components/admin/CategoryImagesTab';
 import { HamperImagesTab } from '@/components/admin/HamperImagesTab';
 import { StoryImagesTab } from '@/components/admin/StoryImagesTab';
+import { FooterContactsTab } from '@/components/admin/FooterContactsTab';
 import { ProductFormModal } from '@/components/admin/ProductFormModal';
 import { TestimonialFormModal } from '@/components/admin/TestimonialFormModal';
 import { SeedJsonModal } from '@/components/admin/SeedJsonModal';
@@ -99,6 +101,14 @@ export default function AdminDashboard() {
     saveImage: saveArtistImage,
     removeImage: removeArtistImage,
   } = useArtistAbout();
+  const {
+    contacts: footerContacts,
+    loading: footerContactsLoading,
+    addContact: addFooterContact,
+    removeContact: removeFooterContact,
+    moveContact: moveFooterContact,
+    importDefaults: importDefaultFooterContacts,
+  } = useFooterContacts();
 
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>('products');
@@ -379,6 +389,17 @@ export default function AdminDashboard() {
             addImage={addStoryImage}
             updateImage={updateStoryImage}
             removeImage={removeStoryImage}
+          />
+        )}
+
+        {activeTab === 'footer-contacts' && (
+          <FooterContactsTab
+            contacts={footerContacts}
+            loading={footerContactsLoading}
+            addContact={addFooterContact}
+            removeContact={removeFooterContact}
+            moveContact={moveFooterContact}
+            importDefaults={importDefaultFooterContacts}
           />
         )}
       </main>

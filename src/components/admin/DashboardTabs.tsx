@@ -8,6 +8,7 @@ import {
   MessageSquare,
   Package,
   Palette,
+  Phone,
   Tag,
   User,
   type LucideIcon,
@@ -24,6 +25,7 @@ const TABS: { id: AdminTab; label: string; icon: LucideIcon }[] = [
   { id: 'categories', label: 'Category Images', icon: ImageIcon },
   { id: 'hamper', label: 'Hamper Images', icon: Gift },
   { id: 'story', label: 'Story Images', icon: BookOpen },
+  { id: 'footer-contacts', label: 'Footer Contacts', icon: Phone },
 ];
 
 interface DashboardTabsProps {

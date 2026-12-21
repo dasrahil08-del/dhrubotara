@@ -7,4 +7,5 @@ export type AdminTab =
   | 'categorize'
   | 'categories'
   | 'hamper'
-  | 'story';
+  | 'story'
+  | 'footer-contacts';
