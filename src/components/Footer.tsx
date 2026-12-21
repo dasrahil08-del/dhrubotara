@@ -95,6 +95,16 @@ export function Footer() {
                 <Phone size={18} />
                 <span>Indrani Roy &middot; +91 62907 95338</span>
               </a>
+              <a
+                href="tel:+918777094758"
+                className="flex items-center space-x-3 hover:text-white transition-colors"
+                onClick={() =>
+                  trackEvent("contact_click", { method: "phone", contact: "ratnamala" })
+                }
+              >
+                <Phone size={18} />
+                <span>Ratnamala Sen &middot; +91 87770 94758</span>
+              </a>
             </div>
 
             <div className="flex flex-col items-center md:items-start">
