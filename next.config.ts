@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+// Included in the Vercel build. A change here starts a fresh deployment.
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
