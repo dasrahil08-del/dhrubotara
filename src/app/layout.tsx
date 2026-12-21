@@ -19,6 +19,14 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Dhrubotara",
   description: "Artisanal Luxury Home Goods",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
