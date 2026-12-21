@@ -59,3 +59,10 @@ export interface ArtistImage {
   id: ArtistImageSlot;
   image: string;
 }
+
+export interface FooterContact {
+  id: string;
+  name: string;
+  phone: string;
+  sortPriority?: number;
+}

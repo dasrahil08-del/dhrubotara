@@ -3,8 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, Instagram, Facebook, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { DEFAULT_FOOTER_CONTACTS, toTelHref, useFooterContacts } from "@/lib/useFooterContacts";
 
 export function Footer() {
+  const { contacts, loading } = useFooterContacts();
+  // Fall back to the built-in list while loading, on error, or before the owner saves any.
+  const phoneContacts =
+    !loading && contacts.length > 0
+      ? contacts.map((c) => ({ key: c.id, name: c.name, phone: c.phone }))
+      : DEFAULT_FOOTER_CONTACTS.map((c) => ({ key: c.phone, name: c.name, phone: c.phone }));
+
   return (
     <footer id="contact" className="bg-emerald-950 text-stone-300">
       {/* WhatsApp CTA banner */}
@@ -65,46 +73,24 @@ export function Footer() {
                 <Mail size={18} />
                 <span>susmitaseng@yahoo.com</span>
               </a>
-              <a
-                href="tel:+919831574424"
-                className="flex items-center space-x-3 hover:text-white transition-colors"
-                onClick={() =>
-                  trackEvent("contact_click", { method: "phone", contact: "susmita" })
-                }
-              >
-                <Phone size={18} />
-                <span>Susmita Sengupta &middot; +91 98315 74424</span>
-              </a>
-              <a
-                href="tel:+919831092295"
-                className="flex items-center space-x-3 hover:text-white transition-colors"
-                onClick={() =>
-                  trackEvent("contact_click", { method: "phone", contact: "anindita" })
-                }
-              >
-                <Phone size={18} />
-                <span>Anindita Dev &middot; +91 98310 92295</span>
-              </a>
-              <a
-                href="tel:+916290795338"
-                className="flex items-center space-x-3 hover:text-white transition-colors"
-                onClick={() =>
-                  trackEvent("contact_click", { method: "phone", contact: "indrani" })
-                }
-              >
-                <Phone size={18} />
-                <span>Indrani Roy &middot; +91 62907 95338</span>
-              </a>
-              <a
-                href="tel:+918777094758"
-                className="flex items-center space-x-3 hover:text-white transition-colors"
-                onClick={() =>
-                  trackEvent("contact_click", { method: "phone", contact: "ratnamala" })
-                }
-              >
-                <Phone size={18} />
-                <span>Ratnamala Sen &middot; +91 87770 94758</span>
-              </a>
+              {phoneContacts.map((contact) => (
+                <a
+                  key={contact.key}
+                  href={toTelHref(contact.phone)}
+                  className="flex items-center space-x-3 hover:text-white transition-colors"
+                  onClick={() =>
+                    trackEvent("contact_click", {
+                      method: "phone",
+                      contact: contact.name.split(" ")[0].toLowerCase(),
+                    })
+                  }
+                >
+                  <Phone size={18} />
+                  <span>
+                    {contact.name} &middot; {contact.phone}
+                  </span>
+                </a>
+              ))}
             </div>
 
             <div className="flex flex-col items-center md:items-start">
